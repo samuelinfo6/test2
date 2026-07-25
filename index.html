@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphique et Dessin CSS/SVG</title>
+    <style>
+        /* Styles Généraux */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e2f;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Conteneur Principal */
+        .card {
+            background: #2a2a40;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            width: 450px;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* --- LE DESSIN (Arrière-plan du graphique) --- */
+        .drawing-bg {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 150px;
+            z-index: 1;
+            opacity: 0.6;
+            pointer-events: none; /* Pour ne pas gêner le survol du graphique */
+        }
+
+        /* --- LE GRAPHIQUE (En barres) --- */
+        .chart-container {
+            position: relative;
+            z-index: 2; /* Passe au-dessus du dessin */
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: 200px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            border-left: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 15%;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .bar {
+            width: 100%;
+            background: linear-gradient(to top, #ff416c, #ff4b2b);
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+            position: relative;
+        }
+
+        /* Animation au survol */
+        .bar:hover {
+            transform: scaleY(1.05);
+            filter: brightness(1.2);
+        }
+
+        /* Bulles d'info (Tooltip) */
+        .bar::after {
+            content: attr(data-value);
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            color: #2a2a40;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .bar:hover::after {
+            opacity: 1;
+        }
+
+        /* Couleurs différentes pour varier le graphique */
+        .bar-wrapper:nth-child(2) .bar { background: linear-gradient(to top, #00b4db, #0083b0); box-shadow: 0 5px 15px rgba(0, 180, 219, 0.4); }
+        .bar-wrapper:nth-child(3) .bar { background: linear-gradient(to top, #11998e, #38ef7d); box-shadow: 0 5px 15px rgba(56, 239, 125, 0.4); }
+        .bar-wrapper:nth-child(4) .bar { background: linear-gradient(to top, #ff9966, #ff5e62); box-shadow: 0 5px 15px rgba(255, 94, 98, 0.4); }
+        .bar-wrapper:nth-child(5) .bar { background: linear-gradient(to top, #7f00ff, #e100ff); box-shadow: 0 5px 15px rgba(225, 0, 255, 0.4); }
+
+        /* Légendes (Axes X) */
+        .labels {
+            display: flex;
+            justify-content: space-between;
+            padding-left: 12px; /* Aligné avec l'axe de la bordure */
+        }
+
+        .label {
+            width: 15%;
+            font-size: 12px;
+            color: #a0a0ba;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Statistiques de Croissance</h2>
+
+        <svg class="drawing-bg" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="200" cy="100" r="45" fill="#ffe259" opacity="0.3"/>
+            <circle cx="200" cy="100" r="35" fill="#ffa751" opacity="0.5"/>
+            <path d="M 0 150 Q 100 80 250 150 Z" fill="#3a3a55" opacity="0.5"/>
+            <path d="M 150 150 Q 280 60 400 150 Z" fill="#4e4e75" opacity="0.3"/>
+            <path d="M 80 40 Q 85 35 90 40 Q 95 35 100 40" stroke="#fff" stroke-width="1.5" fill="none" opacity="0.4"/>
+            <path d="M 280 30 Q 285 25 290 30 Q 295 25 300 30" stroke="#fff" stroke-width="1.5" fill="none" opacity="0.4"/>
+        </svg>
+
+        <div class="chart-container">
+            <div class="bar-wrapper">
+                <div class="bar" style="height: 40%;" data-value="40%"></div>
+            </div>
+            <div class="bar-wrapper">
+                <div class="bar" style="height: 75%;" data-value="75%"></div>
+            </div>
+            <div class="bar-wrapper">
+                <div class="bar" style="height: 55%;" data-value="55%"></div>
+            </div>
+            <div class="bar-wrapper">
+                <div class="bar" style="height: 90%;" data-value="90%"></div>
+            </div>
+            <div class="bar-wrapper">
+                <div class="bar" style="height: 65%;" data-value="65%"></div>
+            </div>
+        </div>
+
+        <div class="labels">
+            <div class="label">Jan</div>
+            <div class="label">Fév</div>
+            <div class="label">Mar</div>
+            <div class="label">Avr</div>
+            <div class="label">Mai</div>
+        </div>
+    </div>
+
+</body>
+</html>
